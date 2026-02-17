@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body
+    style="
+      background-color: whitesmoke;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    "
+  >
+    <header
+      style="
+        display: flex;
+        justify-content: space-between;
+        background-color: white;
+        padding: 0 40px;
+        align-items: center;
+      "
+    >
+      <p><b>Where in the World?</b></p>
+      <button
+        class="mode"
+        style="
+          background: rgb(1, 1, 21);
+          border: none;
+          cursor: pointer;
+          color: white;
+          width: 70px;
+          height: 40px;
+          border-radius: 20px;
+        "
+      >
+        Dark mode
+      </button>
+    </header>
+    <main style="margin: 40px; display: flex; gap: 20px">
+      <input
+        class="input"
+        type="text"
+        placeholder="search for a country..."
+        style="
+          border: none;
+          padding: 15px;
+          width: 300px;
+          font-size: 20px;
+          border-radius: 10px;
+        "
+      />
+      <button
+        class="btn"
+        style="
+          border: none;
+          font-size: 20px;
+          padding: 15px;
+          cursor: pointer;
+          border-radius: 10px;
+        "
+      >
+        click to search
+      </button>
+    </main>
+    <div
+      class="container"
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      "
+    ></div>
+    <script>
+      let input = document.querySelector(".input");
+      let btn = document.querySelector(".btn");
+      let container = document.querySelector(".container");
+      let modeBtn = document.querySelector(".mode");
+
+      btn.addEventListener("click", async () => {
+        let value = input.value.trim();
+
+        if (!value) {
+          container.innerHTML = `<p style="color: red"><b>enter a country name!</b></p>`;
+          return;
+        }
+        try {
+          let promise = await fetch(
+            `https://restcountries.com/v3.1/name/${value}`,
+          );
+          let data = await promise.json();
+          let country = data[0];
+
+          container.innerHTML = `
+            <h2>${country.name.common}</h2>
+            <img src="${country.flags.png}" width="150" />
+            <p><b>Capital:</b> ${country.capital?.[0] || "No capital"}</p>
+            <p><b>Region:</b> ${country.region}</p>
+            <p><b>Population:</b> ${country.population.toLocaleString()}</p>
+          `;
+        } catch (error) {
+          container.innerHTML = "<p>Страна не найдена 😢</p>";
+        }
+      });
+    </script>
+  </body>
+</html>
